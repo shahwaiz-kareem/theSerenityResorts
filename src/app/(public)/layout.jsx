@@ -7,9 +7,9 @@ import {
 } from "next/font/google";
 import "../globals.css";
 import { cn } from "@/lib/utils";
-import { fetchSettings } from "@/utils/fetchers";
 import Navbar from "@/components/landing/shared/Navbar";
 import { Toaster } from "@/components/ui/sonner";
+import { uiSettings } from "../content";
 
 const playfairDisplayHeading = Playfair_Display({
   subsets: ["latin"],
@@ -31,38 +31,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Dynamically generate metadata
-export async function generateMetadata() {
-  try {
-    const { settings } = await fetchSettings();
-
-    // Construct the title. Fallback to defaults if specific fields are missing.
-    const siteTitle = `${settings.brandName} `;
-
-    return {
-      title: siteTitle,
-      description: settings?.heroSubtext,
-      icons: {
-        icon: settings?.faviconUrl || "/favicon.ico", // Dynamic favicon
-      },
-      openGraph: {
-        title: siteTitle,
-        description: settings?.heroSubtext,
-        images: settings?.logoUrl ? [settings.logoUrl] : [],
-      },
-    };
-  } catch (error) {
-    // Robust fallback to ensure the site still loads with default metadata if the API fails
-    return {
-      title: "",
-      description: "",
-      icons: {
-        icon: "/favicon.ico",
-      },
-    };
-  }
-}
-
+export const metadata = {
+  title: uiSettings.brandName,
+  description: uiSettings.metaDesc,
+};
 export default async function RootLayout({ children }) {
   return (
     <html

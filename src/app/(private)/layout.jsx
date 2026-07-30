@@ -17,8 +17,6 @@ import { cn } from "@/lib/utils";
 import "../globals.css";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
-import { cloneElement } from "react";
-import { fetchSettings } from "@/utils/fetchers";
 
 const playfairDisplayHeading = Playfair_Display({
   subsets: ["latin"],
@@ -41,32 +39,6 @@ const geistMono = Geist_Mono({
 });
 
 // Dynamically generate metadata
-
-export async function generateMetadata() {
-  const { settings } = await fetchSettings();
-  try {
-    // Construct the title. Fallback to defaults if specific fields are missing.
-    const siteTitle = `${settings.brandName} | Admin`;
-
-    return {
-      title: siteTitle,
-      description:
-        "Admin dashboard for managing your site settings and content.",
-      icons: {
-        icon: settings?.faviconUrl || "/favicon.ico", // Dynamic favicon
-      },
-    };
-  } catch (error) {
-    // Robust fallback to ensure the site still loads with default metadata if the API fails
-    return {
-      title: "",
-      description: "",
-      icons: {
-        icon: "/favicon.ico",
-      },
-    };
-  }
-}
 
 export default function RootLayout({ children }) {
   return (

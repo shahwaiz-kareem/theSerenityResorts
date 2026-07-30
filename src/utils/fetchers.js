@@ -11,32 +11,6 @@ const databases = new Databases(client);
 
 const DATABASE_ID = process.env.APPWRITE_DATABASE_ID;
 
-export async function fetchSettings() {
-  "use cache";
-  cacheLife("max");
-  cacheTag("settings");
-
-  const COLLECTION_ID = process.env.APPWRITE_SETTINGS_COLLECTION_ID;
-  try {
-    const response = await databases.listDocuments(DATABASE_ID, COLLECTION_ID, [
-      Query.limit(1),
-    ]);
-
-    return {
-      success: true,
-      settings: structuredClone(response?.documents[0] ?? {}),
-    };
-  } catch (error) {
-    console.error("Appwrite Settings Read Error:", error);
-    return {
-      success: false,
-      error: error.message,
-      settings: {},
-      total: 0,
-    };
-  }
-}
-
 export async function fetchContactInfo() {
   "use cache";
   cacheLife("max");

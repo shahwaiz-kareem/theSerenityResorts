@@ -10,7 +10,9 @@ import {
 } from "@/components/ui/sidebar";
 import { NavItems } from "./NavItems";
 
-export function AppSidebar({ ...props }) {
+export async function AppSidebar({ ...props }) {
+  const { settings } = await fetchSettings();
+
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
@@ -18,7 +20,7 @@ export function AppSidebar({ ...props }) {
       </SidebarHeader>
       <SidebarContent>
         {/* Passing the navigation data items here */}
-        <NavItems />
+        <NavItems settings={settings} />
       </SidebarContent>
       <SidebarFooter>{/* Optional User Avatar Menu goes here */}</SidebarFooter>
       <SidebarRail />

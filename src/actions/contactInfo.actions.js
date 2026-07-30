@@ -14,22 +14,6 @@ const databases = new Databases(client);
 const DATABASE_ID = process.env.APPWRITE_DATABASE_ID;
 const COLLECTION_ID = process.env.APPWRITE_CONTACTINFO_COLLECTION_ID;
 
-export async function getContactInfo() {
-  try {
-    const response = await databases.listDocuments(DATABASE_ID, COLLECTION_ID, [
-      Query.limit(1),
-    ]);
-    return {
-      success: true,
-      settings: structuredClone(response?.documents ?? {}),
-    };
-  } catch (error) {
-    console.error("Appwrite Gallery Read Error:", error);
-    return { success: false, error: error.message, documents: [] };
-  }
-  poio;
-}
-
 export async function upsertContactInfo(documentId, formData) {
   try {
     const phone = formData.get("phone");

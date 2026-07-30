@@ -1,23 +1,23 @@
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { Arizonia } from "next/font/google";
+import { brandStory, uiSettings } from "@/app/content";
 
 const arizonia = Arizonia({
   weight: "400",
   subsets: ["latin"],
 });
 
-export default function Footer({ settingsData, contactData }) {
+export default function Footer({ contactData }) {
   // Extract Configuration Data Safely
   const {
     brandName = "Lumina",
-    heroSubtext,
+    brandTagline,
     logoUrl,
-    enableRooms = true,
+    enableRooms = false,
     enableGallery = true,
     enableMenu = true,
-  } = settingsData || {};
+  } = uiSettings || {};
 
   // Extract Contact Data Safely
   const { phone, email, facebook, instagram, twitter } = contactData || {};
@@ -88,7 +88,7 @@ export default function Footer({ settingsData, contactData }) {
                   width={200}
                   src={logoUrl}
                   alt={brandName}
-                  className="h-7 w-auto object-contain"
+                  className="h-7 w-auto  rounded-full object-contain"
                 />
               ) : (
                 <span className="text-lg font-heading font-bold tracking-tight">
@@ -99,7 +99,7 @@ export default function Footer({ settingsData, contactData }) {
             <p
               className={`${arizonia.className}  text-base sm:text-lg md:text-xl text-neutral-300 max-w-2xl font-sans font-normal leading-relaxed `}
             >
-              {heroSubtext}
+              {brandTagline}
             </p>
           </div>
 

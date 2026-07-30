@@ -1,55 +1,50 @@
-export default function StoryCanvas() {
-  return (
-    <section className="w-full bg-[#1d2d24] py-28 md:py-36 px-6 text-center text-stone-100 relative overflow-hidden">
-      {/* Decorative Subtle Background Texture Blur */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#2a3d32] rounded-full blur-[120px] opacity-40 pointer-events-none" />
+import { brandStory } from "@/app/content";
 
-      <div className="relative max-w-2xl mx-auto flex flex-col items-center space-y-6 md:space-y-8">
-        {/* Editorial Subheading */}
-        <span className="text-xs md:text-sm tracking-[0.35em] font-semibold text-[#C5A880] uppercase">
-          The People Behind The Place
+export default function StorySection() {
+  const story = brandStory;
+  return (
+    <section className="relative w-full overflow-hidden bg-primary px-6 py-28 text-center text-primary-foreground md:py-36">
+      {/* Background Glow */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-foreground/10 blur-[120px]" />
+
+      <div className="relative mx-auto flex max-w-2xl flex-col items-center space-y-6 md:space-y-8">
+        <span className="text-xs font-semibold uppercase tracking-[0.35em] text-primary-foreground/70 md:text-sm">
+          {story.tagline}
         </span>
 
-        {/* Elegant Italic Serif Heading */}
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-stone-100 font-light tracking-wide">
-          A Family&apos;s Dream
+        <h2 className="font-serif text-4xl font-light italic tracking-wide md:text-5xl lg:text-6xl">
+          {story.heading}
         </h2>
 
-        {/* Custom Luxury Separator */}
-        <div className="flex items-center justify-center space-x-3 w-24 my-2">
-          <span className="h-[1px] w-full bg-[#C5A880]/30"></span>
-          <span className="text-xs text-[#C5A880]/60 select-none">✦</span>
-          <span className="h-[1px] w-full bg-[#C5A880]/30"></span>
+        <div className="my-2 flex w-24 items-center justify-center space-x-3">
+          <span className="h-px w-full bg-primary-foreground/20" />
+          <span className="select-none text-xs text-primary-foreground/50">
+            ✦
+          </span>
+          <span className="h-px w-full bg-primary-foreground/20" />
         </div>
 
-        {/* Intimate Reading Container */}
         <blockquote className="relative w-full pt-4">
-          {/* Top Elegant Large Quote Mark */}
-          <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-7xl font-serif text-[#C5A880]/15 select-none pointer-events-none">
+          <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 select-none font-serif text-7xl text-primary-foreground/10">
             “
           </span>
 
-          {/* Narrative Content */}
-          <div className="space-y-6 text-base md:text-lg lg:text-xl text-stone-200/90 leading-relaxed font-light tracking-wide">
-            <p>
-              From a dreamer’s global wanderings arose a simple question: why
-              couldn’t Pakistan offer the same luxury amidst its breathtaking
-              landscapes? That question became a family’s mission.
-            </p>
-            <p>
-              Aunts, uncles, daughters, and sons united — one designed the logo,
-              another found paradise in Yasin Valley, while the mother wove
-              elegance into every space. The dreamer left city life behind,
-              laying stone by stone by hand.
-            </p>
-            <p className="font-serif italic text-stone-100 pt-2 text-lg md:text-xl lg:text-2xl text-[#C5A880]/90">
-              Today, Rustagaarii stands as a testament to passion,
-              collaboration, and a reverence for nature’s wonders.
-            </p>
+          <div className="space-y-6 text-base font-light leading-relaxed tracking-wide text-primary-foreground/90 md:text-lg lg:text-xl">
+            {story.paragraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className={
+                  index === story.paragraphs.length - 1
+                    ? "pt-2 font-serif text-lg italic text-primary-foreground md:text-xl lg:text-2xl"
+                    : ""
+                }
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
 
-          {/* Bottom Elegant Large Quote Mark */}
-          <span className="absolute -bottom-14 left-1/2 -translate-x-1/2 text-7xl font-serif text-[#C5A880]/15 select-none pointer-events-none">
+          <span className="pointer-events-none absolute -bottom-14 left-1/2 -translate-x-1/2 select-none font-serif text-7xl text-primary-foreground/10">
             ”
           </span>
         </blockquote>

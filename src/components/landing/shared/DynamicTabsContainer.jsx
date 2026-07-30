@@ -12,7 +12,7 @@ export default function DynamicTabsContainer({
   limit = 6,
   className,
 }) {
-  const [activeTab, setActiveTab] = useState(categories[0]?.type || "all");
+  const [activeTab, setActiveTab] = useState("all");
   const [items, setItems] = useState([]);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);

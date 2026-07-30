@@ -16,18 +16,16 @@ import {
   Home,
 } from "lucide-react";
 import Image from "next/image";
-import { fetchSettings } from "@/utils/fetchers";
+import { uiSettings } from "@/app/content";
 
 export default async function Navbar() {
-  const { settings } = await fetchSettings();
-
   const {
-    brandName = "Lumina",
+    brandName,
     logoUrl,
     enableRooms = true,
     enableGallery = true,
     enableMenu = true,
-  } = settings;
+  } = uiSettings;
 
   const navLinks = [];
   navLinks.push({ label: "Home", href: "/", icon: Home });
@@ -51,7 +49,7 @@ export default async function Navbar() {
               priority
               src={logoUrl}
               alt={`${brandName} Logo`}
-              className="h-10 w-auto object-contain transition-transform rounded-lg duration-300 group-hover:scale-105"
+              className="h-10 w-auto rounded-full object-contain transition-transform  duration-300 group-hover:scale-105"
             />
           ) : (
             <span className="text-xl font-heading font-bold tracking-tight text-white">
@@ -118,9 +116,14 @@ export default async function Navbar() {
               </nav>
 
               <div className="mt-auto pb-6">
-                <Button className="w-full rounded-full text-primary py-6 text-sm font-semibold transition-all bg-white">
-                  Book Your Stay
-                </Button>
+                <div className="hidden md:flex items-center">
+                  <Link
+                    href={"/contact"}
+                    className="rounded-full text-sm  flex items-center font-semibold px-6 h-9 text-primary transition-all duration-300 bg-white shadow hover:bg-white hover:text-primary/40"
+                  >
+                    Contact Us
+                  </Link>
+                </div>
               </div>
             </SheetContent>
           </Sheet>

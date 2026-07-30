@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-export function ExploreCard({ data }) {
+export function HighlightCard({ data }) {
   if (!data) return null;
 
   return (

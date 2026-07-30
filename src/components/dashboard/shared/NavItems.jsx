@@ -15,11 +15,10 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { fetchSettings } from "@/utils/fetchers";
+import { uiSettings } from "@/app/content";
 
 export async function NavItems() {
-  const { settings } = await fetchSettings();
-
+  const settings = uiSettings;
   return (
     <SidebarGroup>
       <SidebarGroupLabel>ADMIN PANEL</SidebarGroupLabel>

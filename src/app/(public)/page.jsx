@@ -1,31 +1,26 @@
 // app/page.jsx
 import React from "react";
 import HeroSection from "@/components/landing/Hero";
-import Navbar from "@/components/landing/shared/Navbar";
 import Footer from "@/components/landing/shared/Footer";
-import { fetchContactInfo, fetchSettings } from "@/utils/fetchers";
+import { fetchContactInfo } from "@/utils/fetchers";
 import FoodCatalog from "@/components/landing/FoodCatalog";
 import RoomSlider from "@/components/landing/RoomSlider";
 import GallerySlider from "@/components/landing/GallerySlider";
 import ContactSection from "@/components/landing/Contact";
 import { cacheLife } from "next/cache";
-import IntroSection from "@/components/landing/IntroSection";
-import ExperienceGrid from "@/components/landing/ExperienceGrid";
 import StoryCanvas from "@/components/landing/StoryCanvas";
-import ExploreCarousel from "@/components/landing/ExploreCarousel";
-import { Cat } from "lucide-react";
-import CTA from "@/components/landing/CTA";
+import HighlightsCarousel from "@/components/landing/HighlightsCarousel";
 import Link from "next/link";
+import { activities, attractions, uiSettings } from "../content";
+import CTA from "@/components/landing/CTA";
 
 export default async function LandingPage() {
   "use cache";
   cacheLife("max");
 
-  let settings = {};
+  const settings = uiSettings;
   let contactInfo = {};
   try {
-    const req = await fetchSettings();
-    settings = req.settings;
     const contactInfoReq = await fetchContactInfo();
     contactInfo = contactInfoReq?.contactInfo;
   } catch (error) {
@@ -35,15 +30,27 @@ export default async function LandingPage() {
   return (
     <>
       {/* Global Navigation */}
-      <HeroSection settings={settings} />
-      <IntroSection />
-      <ExperienceGrid />
-      <RoomSlider />
-      <FoodCatalog />
+      <HeroSection />
+      <HighlightsCarousel
+        tagline="Experience More"
+        heading="Activities"
+        description="Create unforgettable memories with outdoor adventures, family-friendly activities, and relaxing experiences."
+        items={activities}
+      />
+
+      {uiSettings.enableRooms && <RoomSlider />}
+      {uiSettings.enableMenu && <FoodCatalog />}
       <StoryCanvas />
-      <ExploreCarousel />
-      <GallerySlider />
-      <CTA />
+
+      <HighlightsCarousel
+        tagline="Discover Nearby"
+        heading="Nearby Attractions"
+        description={`Explore historic landmarks, scenic viewpoints, and natural beauty just minutes from ${uiSettings.brandName}.`}
+        items={attractions}
+      />
+
+      {uiSettings.enableGallery && <GallerySlider />}
+      <CTA contactInfo={contactInfo} />
 
       <Link
         href={`https://api.whatsapp.com/send/?phone=${
@@ -77,7 +84,7 @@ export default async function LandingPage() {
 
       {/* Global Footer */}
       <ContactSection data={contactInfo} />
-      <Footer settingsData={settings} />
+      <Footer />
     </>
   );
 }
